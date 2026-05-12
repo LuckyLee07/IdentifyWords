@@ -1,0 +1,3151 @@
+{
+  "layers" : [
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/Conv\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/Conv\/Relu6:0",
+      "K" : 3,
+      "blob_biases" : 1,
+      "stride_x" : 2,
+      "name" : "MobilenetV2\/Conv\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "stride_y" : 2,
+      "has_biases" : 1,
+      "C" : 48,
+      "bottom" : "image",
+      "weights" : {
+        "W_U8" : 3,
+        "lut_to_float32" : 5
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/Conv\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/Conv\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/Conv\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/Conv\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/Conv\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/Conv\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/Conv\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/Conv\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/Conv\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/Conv\/Relu6:0",
+      "top" : "MobilenetV2\/Conv\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/Conv\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0",
+      "K" : 48,
+      "blob_biases" : 7,
+      "name" : "MobilenetV2\/expanded_conv\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 48,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 48,
+      "bottom" : "MobilenetV2\/Conv\/Relu6:0",
+      "weights" : {
+        "W_U8" : 9,
+        "lut_to_float32" : 11
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 48,
+      "blob_biases" : 13,
+      "name" : "MobilenetV2\/expanded_conv\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 24,
+      "bottom" : "MobilenetV2\/expanded_conv\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 15,
+        "lut_to_float32" : 17
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_1\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0",
+      "K" : 24,
+      "blob_biases" : 19,
+      "name" : "MobilenetV2\/expanded_conv_1\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 144,
+      "bottom" : "MobilenetV2\/expanded_conv\/project\/BatchNorm\/FusedBatchNorm:0",
+      "weights" : {
+        "W_U8" : 21,
+        "lut_to_float32" : 23
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_1\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_1\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_1\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_1\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_1\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0",
+      "K" : 144,
+      "blob_biases" : 25,
+      "stride_x" : 2,
+      "name" : "MobilenetV2\/expanded_conv_1\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 144,
+      "pad_t" : 0,
+      "stride_y" : 2,
+      "has_biases" : 1,
+      "C" : 144,
+      "bottom" : "MobilenetV2\/expanded_conv_1\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 27,
+        "lut_to_float32" : 29
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_1\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_1\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 144,
+      "blob_biases" : 31,
+      "name" : "MobilenetV2\/expanded_conv_1\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 32,
+      "bottom" : "MobilenetV2\/expanded_conv_1\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 33,
+        "lut_to_float32" : 35
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_2\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0",
+      "K" : 32,
+      "blob_biases" : 37,
+      "name" : "MobilenetV2\/expanded_conv_2\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 192,
+      "bottom" : "MobilenetV2\/expanded_conv_1\/project\/BatchNorm\/FusedBatchNorm:0",
+      "weights" : {
+        "W_U8" : 39,
+        "lut_to_float32" : 41
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_2\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_2\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_2\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_2\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_2\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0",
+      "K" : 192,
+      "blob_biases" : 43,
+      "name" : "MobilenetV2\/expanded_conv_2\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 192,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 192,
+      "bottom" : "MobilenetV2\/expanded_conv_2\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 45,
+        "lut_to_float32" : 47
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_2\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_2\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 192,
+      "blob_biases" : 49,
+      "name" : "MobilenetV2\/expanded_conv_2\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 32,
+      "bottom" : "MobilenetV2\/expanded_conv_2\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 51,
+        "lut_to_float32" : 53
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_2\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_1\/project\/BatchNorm\/FusedBatchNorm:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_2\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_2\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_2\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_3\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0",
+      "K" : 32,
+      "blob_biases" : 55,
+      "name" : "MobilenetV2\/expanded_conv_3\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 192,
+      "bottom" : "MobilenetV2\/expanded_conv_2\/add:0",
+      "weights" : {
+        "W_U8" : 57,
+        "lut_to_float32" : 59
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_3\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_3\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_3\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_3\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_3\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0",
+      "K" : 192,
+      "blob_biases" : 61,
+      "stride_x" : 2,
+      "name" : "MobilenetV2\/expanded_conv_3\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 192,
+      "pad_t" : 0,
+      "stride_y" : 2,
+      "has_biases" : 1,
+      "C" : 192,
+      "bottom" : "MobilenetV2\/expanded_conv_3\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 63,
+        "lut_to_float32" : 65
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_3\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_3\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 192,
+      "blob_biases" : 67,
+      "name" : "MobilenetV2\/expanded_conv_3\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 48,
+      "bottom" : "MobilenetV2\/expanded_conv_3\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 69,
+        "lut_to_float32" : 71
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_4\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0",
+      "K" : 48,
+      "blob_biases" : 73,
+      "name" : "MobilenetV2\/expanded_conv_4\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 288,
+      "bottom" : "MobilenetV2\/expanded_conv_3\/project\/BatchNorm\/FusedBatchNorm:0",
+      "weights" : {
+        "W_U8" : 75,
+        "lut_to_float32" : 77
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_4\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_4\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_4\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_4\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_4\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0",
+      "K" : 288,
+      "blob_biases" : 79,
+      "name" : "MobilenetV2\/expanded_conv_4\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 288,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 288,
+      "bottom" : "MobilenetV2\/expanded_conv_4\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 81,
+        "lut_to_float32" : 83
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_4\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_4\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 288,
+      "blob_biases" : 85,
+      "name" : "MobilenetV2\/expanded_conv_4\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 48,
+      "bottom" : "MobilenetV2\/expanded_conv_4\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 87,
+        "lut_to_float32" : 89
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_4\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_3\/project\/BatchNorm\/FusedBatchNorm:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_4\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_4\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_4\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_5\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0",
+      "K" : 48,
+      "blob_biases" : 91,
+      "name" : "MobilenetV2\/expanded_conv_5\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 288,
+      "bottom" : "MobilenetV2\/expanded_conv_4\/add:0",
+      "weights" : {
+        "W_U8" : 93,
+        "lut_to_float32" : 95
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_5\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_5\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_5\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_5\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_5\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0",
+      "K" : 288,
+      "blob_biases" : 97,
+      "name" : "MobilenetV2\/expanded_conv_5\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 288,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 288,
+      "bottom" : "MobilenetV2\/expanded_conv_5\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 99,
+        "lut_to_float32" : 101
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_5\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_5\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 288,
+      "blob_biases" : 103,
+      "name" : "MobilenetV2\/expanded_conv_5\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 48,
+      "bottom" : "MobilenetV2\/expanded_conv_5\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 105,
+        "lut_to_float32" : 107
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_5\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_4\/add:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_5\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_5\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_5\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_6\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0",
+      "K" : 48,
+      "blob_biases" : 109,
+      "name" : "MobilenetV2\/expanded_conv_6\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 288,
+      "bottom" : "MobilenetV2\/expanded_conv_5\/add:0",
+      "weights" : {
+        "W_U8" : 111,
+        "lut_to_float32" : 113
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_6\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_6\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_6\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_6\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_6\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0",
+      "K" : 288,
+      "blob_biases" : 115,
+      "stride_x" : 2,
+      "name" : "MobilenetV2\/expanded_conv_6\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 288,
+      "pad_t" : 0,
+      "stride_y" : 2,
+      "has_biases" : 1,
+      "C" : 288,
+      "bottom" : "MobilenetV2\/expanded_conv_6\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 117,
+        "lut_to_float32" : 119
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_6\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_6\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 288,
+      "blob_biases" : 121,
+      "name" : "MobilenetV2\/expanded_conv_6\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 88,
+      "bottom" : "MobilenetV2\/expanded_conv_6\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 123,
+        "lut_to_float32" : 125
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_7\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0",
+      "K" : 88,
+      "blob_biases" : 127,
+      "name" : "MobilenetV2\/expanded_conv_7\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 528,
+      "bottom" : "MobilenetV2\/expanded_conv_6\/project\/BatchNorm\/FusedBatchNorm:0",
+      "weights" : {
+        "W_U8" : 129,
+        "lut_to_float32" : 131
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_7\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_7\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_7\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_7\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_7\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0",
+      "K" : 528,
+      "blob_biases" : 133,
+      "name" : "MobilenetV2\/expanded_conv_7\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 528,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 528,
+      "bottom" : "MobilenetV2\/expanded_conv_7\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 135,
+        "lut_to_float32" : 137
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_7\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_7\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 528,
+      "blob_biases" : 139,
+      "name" : "MobilenetV2\/expanded_conv_7\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 88,
+      "bottom" : "MobilenetV2\/expanded_conv_7\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 141,
+        "lut_to_float32" : 143
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_7\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_6\/project\/BatchNorm\/FusedBatchNorm:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_7\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_7\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_7\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_8\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0",
+      "K" : 88,
+      "blob_biases" : 145,
+      "name" : "MobilenetV2\/expanded_conv_8\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 528,
+      "bottom" : "MobilenetV2\/expanded_conv_7\/add:0",
+      "weights" : {
+        "W_U8" : 147,
+        "lut_to_float32" : 149
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_8\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_8\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_8\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_8\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_8\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0",
+      "K" : 528,
+      "blob_biases" : 151,
+      "name" : "MobilenetV2\/expanded_conv_8\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 528,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 528,
+      "bottom" : "MobilenetV2\/expanded_conv_8\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 153,
+        "lut_to_float32" : 155
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_8\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_8\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 528,
+      "blob_biases" : 157,
+      "name" : "MobilenetV2\/expanded_conv_8\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 88,
+      "bottom" : "MobilenetV2\/expanded_conv_8\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 159,
+        "lut_to_float32" : 161
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_8\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_7\/add:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_8\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_8\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_8\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_9\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0",
+      "K" : 88,
+      "blob_biases" : 163,
+      "name" : "MobilenetV2\/expanded_conv_9\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 528,
+      "bottom" : "MobilenetV2\/expanded_conv_8\/add:0",
+      "weights" : {
+        "W_U8" : 165,
+        "lut_to_float32" : 167
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_9\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_9\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_9\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_9\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_9\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0",
+      "K" : 528,
+      "blob_biases" : 169,
+      "name" : "MobilenetV2\/expanded_conv_9\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 528,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 528,
+      "bottom" : "MobilenetV2\/expanded_conv_9\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 171,
+        "lut_to_float32" : 173
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_9\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_9\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 528,
+      "blob_biases" : 175,
+      "name" : "MobilenetV2\/expanded_conv_9\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 88,
+      "bottom" : "MobilenetV2\/expanded_conv_9\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 177,
+        "lut_to_float32" : 179
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_9\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_8\/add:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_9\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_9\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_9\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_10\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0",
+      "K" : 88,
+      "blob_biases" : 181,
+      "name" : "MobilenetV2\/expanded_conv_10\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 528,
+      "bottom" : "MobilenetV2\/expanded_conv_9\/add:0",
+      "weights" : {
+        "W_U8" : 183,
+        "lut_to_float32" : 185
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_10\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_10\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_10\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_10\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_10\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0",
+      "K" : 528,
+      "blob_biases" : 187,
+      "name" : "MobilenetV2\/expanded_conv_10\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 528,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 528,
+      "bottom" : "MobilenetV2\/expanded_conv_10\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 189,
+        "lut_to_float32" : 191
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_10\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_10\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 528,
+      "blob_biases" : 193,
+      "name" : "MobilenetV2\/expanded_conv_10\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 136,
+      "bottom" : "MobilenetV2\/expanded_conv_10\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 195,
+        "lut_to_float32" : 197
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_11\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0",
+      "K" : 136,
+      "blob_biases" : 199,
+      "name" : "MobilenetV2\/expanded_conv_11\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 816,
+      "bottom" : "MobilenetV2\/expanded_conv_10\/project\/BatchNorm\/FusedBatchNorm:0",
+      "weights" : {
+        "W_U8" : 201,
+        "lut_to_float32" : 203
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_11\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_11\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_11\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_11\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_11\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0",
+      "K" : 816,
+      "blob_biases" : 205,
+      "name" : "MobilenetV2\/expanded_conv_11\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 816,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 816,
+      "bottom" : "MobilenetV2\/expanded_conv_11\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 207,
+        "lut_to_float32" : 209
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_11\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_11\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 816,
+      "blob_biases" : 211,
+      "name" : "MobilenetV2\/expanded_conv_11\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 136,
+      "bottom" : "MobilenetV2\/expanded_conv_11\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 213,
+        "lut_to_float32" : 215
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_11\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_10\/project\/BatchNorm\/FusedBatchNorm:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_11\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_11\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_11\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_12\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0",
+      "K" : 136,
+      "blob_biases" : 217,
+      "name" : "MobilenetV2\/expanded_conv_12\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 816,
+      "bottom" : "MobilenetV2\/expanded_conv_11\/add:0",
+      "weights" : {
+        "W_U8" : 219,
+        "lut_to_float32" : 221
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_12\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_12\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_12\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_12\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_12\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0",
+      "K" : 816,
+      "blob_biases" : 223,
+      "name" : "MobilenetV2\/expanded_conv_12\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 816,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 816,
+      "bottom" : "MobilenetV2\/expanded_conv_12\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 225,
+        "lut_to_float32" : 227
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_12\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_12\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 816,
+      "blob_biases" : 229,
+      "name" : "MobilenetV2\/expanded_conv_12\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 136,
+      "bottom" : "MobilenetV2\/expanded_conv_12\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 231,
+        "lut_to_float32" : 233
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_12\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_11\/add:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_12\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_12\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_12\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_13\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0",
+      "K" : 136,
+      "blob_biases" : 235,
+      "name" : "MobilenetV2\/expanded_conv_13\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 816,
+      "bottom" : "MobilenetV2\/expanded_conv_12\/add:0",
+      "weights" : {
+        "W_U8" : 237,
+        "lut_to_float32" : 239
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_13\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_13\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_13\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_13\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_13\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0",
+      "K" : 816,
+      "blob_biases" : 241,
+      "stride_x" : 2,
+      "name" : "MobilenetV2\/expanded_conv_13\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 816,
+      "pad_t" : 0,
+      "stride_y" : 2,
+      "has_biases" : 1,
+      "C" : 816,
+      "bottom" : "MobilenetV2\/expanded_conv_13\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 243,
+        "lut_to_float32" : 245
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_13\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_13\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 816,
+      "blob_biases" : 247,
+      "name" : "MobilenetV2\/expanded_conv_13\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 224,
+      "bottom" : "MobilenetV2\/expanded_conv_13\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 249,
+        "lut_to_float32" : 251
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_14\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0",
+      "K" : 224,
+      "blob_biases" : 253,
+      "name" : "MobilenetV2\/expanded_conv_14\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 1344,
+      "bottom" : "MobilenetV2\/expanded_conv_13\/project\/BatchNorm\/FusedBatchNorm:0",
+      "weights" : {
+        "W_U8" : 255,
+        "lut_to_float32" : 257
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_14\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_14\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_14\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_14\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_14\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0",
+      "K" : 1344,
+      "blob_biases" : 259,
+      "name" : "MobilenetV2\/expanded_conv_14\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1344,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 1344,
+      "bottom" : "MobilenetV2\/expanded_conv_14\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 261,
+        "lut_to_float32" : 263
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_14\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_14\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 1344,
+      "blob_biases" : 265,
+      "name" : "MobilenetV2\/expanded_conv_14\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 224,
+      "bottom" : "MobilenetV2\/expanded_conv_14\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 267,
+        "lut_to_float32" : 269
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_14\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_13\/project\/BatchNorm\/FusedBatchNorm:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_14\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_14\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_14\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_15\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0",
+      "K" : 224,
+      "blob_biases" : 271,
+      "name" : "MobilenetV2\/expanded_conv_15\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 1344,
+      "bottom" : "MobilenetV2\/expanded_conv_14\/add:0",
+      "weights" : {
+        "W_U8" : 273,
+        "lut_to_float32" : 275
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_15\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_15\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_15\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_15\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_15\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0",
+      "K" : 1344,
+      "blob_biases" : 277,
+      "name" : "MobilenetV2\/expanded_conv_15\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1344,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 1344,
+      "bottom" : "MobilenetV2\/expanded_conv_15\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 279,
+        "lut_to_float32" : 281
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_15\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_15\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 1344,
+      "blob_biases" : 283,
+      "name" : "MobilenetV2\/expanded_conv_15\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 224,
+      "bottom" : "MobilenetV2\/expanded_conv_15\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 285,
+        "lut_to_float32" : 287
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/expanded_conv_15\/project\/BatchNorm\/FusedBatchNorm:0,MobilenetV2\/expanded_conv_14\/add:0",
+      "alpha" : 1,
+      "operation" : 0,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_15\/add:0",
+      "top" : "MobilenetV2\/expanded_conv_15\/add:0",
+      "type" : "elementwise",
+      "name" : "MobilenetV2\/expanded_conv_15\/add:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_16\/expand\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0",
+      "K" : 224,
+      "blob_biases" : 289,
+      "name" : "MobilenetV2\/expanded_conv_16\/expand\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 1344,
+      "bottom" : "MobilenetV2\/expanded_conv_15\/add:0",
+      "weights" : {
+        "W_U8" : 291,
+        "lut_to_float32" : 293
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_16\/expand\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_16\/expand\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_16\/expand\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_16\/expand\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_16\/depthwise\/depthwise:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0",
+      "K" : 1344,
+      "blob_biases" : 295,
+      "name" : "MobilenetV2\/expanded_conv_16\/depthwise\/depthwise:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1344,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 1344,
+      "bottom" : "MobilenetV2\/expanded_conv_16\/expand\/Relu6:0",
+      "weights" : {
+        "W_U8" : 297,
+        "lut_to_float32" : 299
+      },
+      "Nx" : 3,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 3,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0",
+      "top" : "MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/expanded_conv_16\/project\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/expanded_conv_16\/project\/BatchNorm\/FusedBatchNorm:0",
+      "K" : 1344,
+      "blob_biases" : 301,
+      "name" : "MobilenetV2\/expanded_conv_16\/project\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 448,
+      "bottom" : "MobilenetV2\/expanded_conv_16\/depthwise\/Relu6:0",
+      "weights" : {
+        "W_U8" : 303,
+        "lut_to_float32" : 305
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 1,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/Conv_1\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "relu_MobilenetV2\/Conv_1\/Relu6:0",
+      "K" : 448,
+      "blob_biases" : 307,
+      "name" : "MobilenetV2\/Conv_1\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 1792,
+      "bottom" : "MobilenetV2\/expanded_conv_16\/project\/BatchNorm\/FusedBatchNorm:0",
+      "weights" : {
+        "W_U8" : 309,
+        "lut_to_float32" : 311
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/Conv_1\/Relu6:0",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "relu_MobilenetV2\/Conv_1\/Relu6:0_neg",
+      "top" : "relu_MobilenetV2\/Conv_1\/Relu6:0_neg",
+      "type" : "activation",
+      "name" : "relu_MobilenetV2\/Conv_1\/Relu6:0_neg",
+      "beta" : 0
+    },
+    {
+      "bottom" : "relu_MobilenetV2\/Conv_1\/Relu6:0_neg",
+      "alpha" : -6,
+      "operation" : 25,
+      "weights" : {
+
+      },
+      "fused_relu" : 0,
+      "debug_info" : "relu_MobilenetV2\/Conv_1\/Relu6:0_clip",
+      "top" : "relu_MobilenetV2\/Conv_1\/Relu6:0_clip",
+      "type" : "elementwise",
+      "name" : "relu_MobilenetV2\/Conv_1\/Relu6:0_clip",
+      "beta" : 0
+    },
+    {
+      "alpha" : -1,
+      "bottom" : "relu_MobilenetV2\/Conv_1\/Relu6:0_clip",
+      "weights" : {
+
+      },
+      "mode" : 6,
+      "debug_info" : "MobilenetV2\/Conv_1\/Relu6:0",
+      "top" : "MobilenetV2\/Conv_1\/Relu6:0",
+      "type" : "activation",
+      "name" : "MobilenetV2\/Conv_1\/Relu6:0",
+      "beta" : 0
+    },
+    {
+      "pad_r" : 0,
+      "debug_info" : "MobilenetV2\/Logits\/AvgPool:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "size_x" : 7,
+      "top" : "MobilenetV2\/Logits\/AvgPool:0",
+      "top_shape_style" : 0,
+      "stride_x" : 1,
+      "avg_or_max" : 0,
+      "average_count_exclude_padding" : 1,
+      "type" : "pool",
+      "name" : "MobilenetV2\/Logits\/AvgPool:0",
+      "pad_t" : 0,
+      "stride_y" : 1,
+      "bottom" : "MobilenetV2\/Conv_1\/Relu6:0",
+      "weights" : {
+
+      },
+      "pad_mode" : 2,
+      "size_y" : 7,
+      "pad_value" : 0
+    },
+    {
+      "pad_r" : 0,
+      "fused_relu" : 0,
+      "fused_tanh" : 0,
+      "debug_info" : "MobilenetV2\/Logits\/Conv2d_1c_1x1\/Conv2D:0",
+      "pad_fill_mode" : 0,
+      "pad_b" : 0,
+      "pad_l" : 0,
+      "top" : "MobilenetV2\/Logits\/Conv2d_1c_1x1\/BiasAdd:0",
+      "K" : 1792,
+      "blob_biases" : 313,
+      "name" : "MobilenetV2\/Logits\/Conv2d_1c_1x1\/Conv2D:0",
+      "has_batch_norm" : 0,
+      "type" : "convolution",
+      "n_groups" : 1,
+      "pad_t" : 0,
+      "has_biases" : 1,
+      "C" : 1001,
+      "bottom" : "MobilenetV2\/Logits\/AvgPool:0",
+      "weights" : {
+        "W_U8" : 315,
+        "lut_to_float32" : 317
+      },
+      "Nx" : 1,
+      "pad_mode" : 1,
+      "pad_value" : 0,
+      "Ny" : 1,
+      "n_parallel" : 1
+    },
+    {
+      "bottom" : "MobilenetV2\/Logits\/Conv2d_1c_1x1\/BiasAdd:0",
+      "attributes" : {
+        "is_output" : 1
+      },
+      "weights" : {
+
+      },
+      "debug_info" : "MobilenetV2\/Predictions\/Softmax:0",
+      "top" : "classLabelProbs",
+      "C" : 2,
+      "type" : "softmax",
+      "name" : "MobilenetV2\/Predictions\/Softmax:0"
+    }
+  ],
+  "transform_params" : {
+    "image" : {
+      "bias_a" : 0,
+      "bias_g" : -1,
+      "bias_r" : -1,
+      "bias_b" : -1,
+      "center_mean" : 0,
+      "is_network_bgr" : 0,
+      "scale" : 0.0078431377187371254
+    }
+  },
+  "storage" : "model.espresso.weights",
+  "metadata_in_weights" : [
+
+  ],
+  "properties" : {
+
+  },
+  "analyses" : {
+
+  },
+  "format_version" : 200
+}
